@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cafe &amp; Restaurant Build-Out Cost Calculator (Free) | TI Allowance vs Your Cash</title>
+<meta name="description" content="Free build-out cost calculator for cafes, restaurants and small retail spaces. Enter your square footage, trade costs, landlord TI allowance and contingency to see your total budget and how much cash you need to bring.">
+<meta name="keywords" content="restaurant build out cost calculator, cafe build out cost, tenant improvement allowance calculator, TI allowance, restaurant construction budget, coffee shop startup costs">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Cafe & Restaurant Build-Out Cost Calculator">
+<meta property="og:description" content="See your total build-out budget, what the landlord's TI allowance covers, and the cash you still need. Free, no sign-up.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Cafe & Restaurant Build-Out Cost Calculator","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0"},"description":"Free calculator that splits a cafe or restaurant build-out budget into TI allowance, owner cash and contingency."}
+</script>
+<style>
+:root{--navy:#1f3864;--ink:#1d2433;--muted:#5b6475;--line:#dde2ea;--bg:#f6f8fb;--ti:#2e8b57;--own:#1f3864;--cont:#d98a33;--input:#fffbe6}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--bg);line-height:1.45}
+header{background:var(--navy);color:#fff;padding:28px 16px}
+header h1{margin:0 0 6px;font-size:1.7rem}
+header p{margin:0;opacity:.9;max-width:760px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+main{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;padding:20px 0 8px}
+@media(max-width:860px){main{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px}
+h2{font-size:1.1rem;margin:0 0 12px;color:var(--navy)}
+label{display:block;font-size:.85rem;color:var(--muted);margin-bottom:4px}
+input,select{width:100%;padding:8px;border:1px solid #c8cfdb;border-radius:6px;font-size:.95rem;background:var(--input);color:#0000cc}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:520px){.grid3{grid-template-columns:1fr 1fr}}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--muted);font-weight:normal;font-size:.8rem}
+td input{padding:6px}
+td.num{text-align:right;white-space:nowrap}
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.kpi div{background:var(--bg);border-radius:8px;padding:10px}
+.kpi span{display:block;font-size:.78rem;color:var(--muted)}
+.kpi b{font-size:1.25rem}
+.kpi .hero{grid-column:1/-1;background:#eaf0fb}
+.kpi .hero b{font-size:1.7rem;color:var(--navy)}
+.bar{display:flex;height:26px;border-radius:6px;overflow:hidden;background:#eee;margin:6px 0 4px}
+.bar div{height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:.8rem;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:middle}
+.tb{margin-top:14px}
+.tb .row{display:grid;grid-template-columns:130px 1fr 70px;gap:8px;align-items:center;font-size:.8rem;margin:4px 0}
+.tb .track{background:#eef1f6;border-radius:4px;height:12px}
+.tb .fill{background:var(--navy);height:12px;border-radius:4px}
+.note{font-size:.8rem;color:var(--muted)}
+.warn{color:#b00020;font-weight:bold}
+.cta{background:#fff;border:2px solid var(--navy);border-radius:10px;padding:18px;margin:12px 0}
+.cta h2{margin-bottom:6px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.btn{display:inline-block;padding:11px 16px;border-radius:8px;text-decoration:none;font-weight:bold}
+.btn.primary{background:var(--navy);color:#fff}
+.btn.ghost{border:1px solid var(--navy);color:var(--navy);background:#fff}
+button.link{background:none;border:none;color:var(--navy);text-decoration:underline;cursor:pointer;font-size:.85rem;padding:0}
+footer{padding:16px 0 40px;font-size:.78rem;color:var(--muted)}
+.faq h3{font-size:.95rem;margin:14px 0 4px}
+.faq p{margin:0;font-size:.9rem}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Cafe &amp; Restaurant Build-Out Cost Calculator</h1>
+<p>Enter your space, your trade costs and your landlord's tenant improvement (TI) allowance. See your total build-out budget and how much cash you need to bring, instantly. Free, no sign-up, nothing is sent anywhere.</p>
+</div></header>
+
+<div class="wrap">
+<main>
+<section class="card">
+<h2>1. Your project</h2>
+<div class="grid3">
+<div><label for="type">Business type</label>
+<select id="type"><option>Cafe</option><option>Restaurant</option><option>Bakery</option><option>Bar</option><option>Quick-service</option><option>Retail</option></select></div>
+<div><label for="sf">Floor area (sq ft)</label><input id="sf" type="number" min="0" step="1" inputmode="decimal"></div>
+<div><label for="ti">TI allowance per sq ft</label><input id="ti" type="number" min="0" step="0.5" inputmode="decimal"></div>
+<div><label for="cont">Contingency %</label><input id="cont" type="number" min="0" max="100" step="1" inputmode="decimal"></div>
+</div>
+<p class="note">Yellow fields are yours to change. The numbers loaded below are <b>sample values only</b>, not industry prices. Replace them with your own contractor quotes.</p>
+
+<h2 style="margin-top:16px">2. Costs by trade</h2>
+<table>
+<thead><tr><th>Trade</th><th>Cost per sq ft</th><th>Fixed amount</th><th class="num">Budget</th></tr></thead>
+<tbody id="trades"></tbody>
+</table>
+<p class="note">Budget = cost per sq ft &times; floor area + fixed amount. Use either column or both. <button class="link" id="clear">Clear all to zero</button> &middot; <button class="link" id="sample">Reload sample</button></p>
+</section>
+
+<aside>
+<section class="card">
+<h2>Your results</h2>
+<div class="kpi">
+<div class="hero"><span>Cash you need to bring</span><b id="k-own">0</b></div>
+<div><span>Total build-out budget</span><b id="k-total">0</b></div>
+<div><span>Covered by TI allowance</span><b id="k-ti">0</b></div>
+<div><span>Trades subtotal</span><b id="k-sub">0</b></div>
+<div><span>Contingency</span><b id="k-cont">0</b></div>
+<div><span>Total per sq ft</span><b id="k-psf">0</b></div>
+<div><span>TI covers</span><b id="k-share">0%</b></div>
+</div>
+<div class="bar" aria-label="Budget split"><div id="b-ti" style="background:var(--ti)"></div><div id="b-own" style="background:var(--own)"></div></div>
+<div class="legend"><span><i style="background:var(--ti)"></i>TI allowance</span><span><i style="background:var(--own)"></i>Your cash</span></div>
+<p id="msg" class="note"></p>
+<div class="tb" id="tbars"></div>
+</section>
+
+<section class="cta">
+<h2>Before you sign a contractor bid</h2>
+<p>The cheapest bid is often the one with the most missing items. Get the free one-page <b>Build-Out Quote Check</b>: 20 checks across scope, terms and protection.</p>
+<p>Need to compare 3 bids side by side, track change orders, contingency and payment milestones? The <b>Restaurant &amp; Cafe Build-Out Budget Planner</b> (Google Sheets) does it for you.</p>
+<div class="btns">
+<a class="btn ghost" id="cta-check" href="#" target="_blank" rel="noopener">Free 20-point checklist</a>
+<a class="btn primary" id="cta-planner" href="#" target="_blank" rel="noopener">Get the Planner</a>
+</div>
+</section>
+</aside>
+</main>
+
+<section class="card faq">
+<h2>How this calculator works</h2>
+<h3>What is a TI allowance?</h3>
+<p>A tenant improvement allowance is money your landlord agrees to contribute toward building out your space, usually quoted per square foot in the lease. It often comes with conditions, such as being paid after work is finished, so check your lease.</p>
+<h3>How is my cash requirement calculated?</h3>
+<p>Total budget = trade subtotal + contingency. The TI allowance (floor area &times; TI per sq ft) is applied up to the total budget. Whatever is left is the cash you need to bring.</p>
+<h3>How much contingency should I use?</h3>
+<p>Many owners set aside 10&ndash;15% for surprises, but the right number depends on your space, its condition and your contract. Ask your contractor and advisor.</p>
+<h3>Does this tell me what my build-out will cost?</h3>
+<p>No. It organizes the numbers you enter. Real costs vary widely by location, the condition of the space and your design. Always get written quotes.</p>
+</section>
+
+<footer>
+<p><b>Disclaimer:</b> This calculator is a budgeting aid, not construction, legal, tax or financial advice. All figures are estimates based on what you enter. Confirm costs, lease terms, codes and permits with your licensed professionals and landlord before making decisions. Your inputs stay in your browser and are not sent anywhere.</p>
+</footer>
+</div>
+
+<script>
+// Links: replace PLANNER_URL with the Gumroad product URL when it is live.
+var PLANNER_URL = "https://wodnjs52.gumroad.com/l/restaurant-cafe-buildout-planner?code=LAUNCH";
+var CHECKLIST_URL = "https://wodnjs52.gumroad.com/l/free-buildout-quote-check";
+
+var SAMPLE = {type:"Cafe", sf:1500, ti:40, cont:12, trades:[
+["Demolition",4,0],["Framing & drywall",12,0],["Plumbing",18,0],["Electrical",16,0],["HVAC & ventilation",14,0],
+["Kitchen equipment",0,45000],["Hood & fire suppression",0,18000],["Flooring",8,0],["Ceilings & lighting",10,0],
+["Millwork & counters",0,22000],["Paint & finishes",4,0],["Signage",0,6000],["Permits & design fees",0,9000],["Furniture & fixtures",0,15000]]};
+var KEY = "buildout-calc-v1";
+
+function $(id){return document.getElementById(id);}
+function num(v){var n=parseFloat(v);return isFinite(n)&&n>0?n:0;}
+function fmt(n){return Math.round(n).toLocaleString("en-US");}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+
+function build(d){
+  $("type").value=d.type; $("sf").value=d.sf; $("ti").value=d.ti; $("cont").value=d.cont;
+  var h="";
+  d.trades.forEach(function(t,i){
+    h+='<tr><td>'+esc(t[0])+'</td><td><input type="number" min="0" step="0.5" inputmode="decimal" data-i="'+i+'" data-k="psf" value="'+t[1]+'" aria-label="'+esc(t[0])+' cost per sq ft"></td>'+
+       '<td><input type="number" min="0" step="100" inputmode="decimal" data-i="'+i+'" data-k="fix" value="'+t[2]+'" aria-label="'+esc(t[0])+' fixed amount"></td>'+
+       '<td class="num" id="bud'+i+'">0</td></tr>';
+  });
+  $("trades").innerHTML=h;
+  calc();
+}
+
+function read(){
+  var d={type:$("type").value,sf:$("sf").value,ti:$("ti").value,cont:$("cont").value,trades:[]};
+  SAMPLE.trades.forEach(function(t,i){
+    var p=document.querySelector('[data-i="'+i+'"][data-k="psf"]'), f=document.querySelector('[data-i="'+i+'"][data-k="fix"]');
+    d.trades.push([t[0],p.value,f.value]);
+  });
+  return d;
+}
+
+function calc(){
+  var d=read(), sf=num(d.sf), sub=0, rows=[];
+  d.trades.forEach(function(t,i){
+    var b=num(t[1])*sf+num(t[2]); sub+=b; rows.push([t[0],b]);
+    $("bud"+i).textContent=fmt(b);
+  });
+  var cont=sub*num(d.cont)/100, total=sub+cont, tiAvail=sf*num(d.ti), tiUsed=Math.min(tiAvail,total), own=total-tiUsed;
+  $("k-sub").textContent=fmt(sub); $("k-cont").textContent=fmt(cont); $("k-total").textContent=fmt(total);
+  $("k-ti").textContent=fmt(tiUsed); $("k-own").textContent=fmt(own);
+  $("k-psf").textContent=sf?fmt(total/sf):"0";
+  var share=total?tiUsed/total*100:0; $("k-share").textContent=Math.round(share)+"%";
+  $("b-ti").style.width=share+"%"; $("b-own").style.width=(total?100-share:0)+"%";
+  var m="";
+  if(tiAvail>total&&total>0) m='<span class="warn">Your TI allowance ('+fmt(tiAvail)+') is more than the budget. Check your lease for how unused TI is handled.</span>';
+  else if(total>0) m="The TI allowance covers "+Math.round(share)+"% of a "+fmt(total)+" "+esc(d.type.toLowerCase())+" build-out. Plan for the remaining "+fmt(own)+" plus opening costs such as deposits, inventory and working capital, which this calculator does not include.";
+  $("msg").innerHTML=m;
+  rows.sort(function(a,b){return b[1]-a[1];});
+  var max=rows.length?rows[0][1]:0, h="";
+  rows.slice(0,6).forEach(function(r){ if(r[1]<=0)return;
+    h+='<div class="row"><span>'+esc(r[0])+'</span><div class="track"><div class="fill" style="width:'+(max?r[1]/max*100:0)+'%"></div></div><span style="text-align:right">'+fmt(r[1])+'</span></div>';});
+  $("tbars").innerHTML=h?'<p class="note" style="margin:0 0 4px">Biggest trades</p>'+h:"";
+  try{localStorage.setItem(KEY,JSON.stringify(d));}catch(e){}
+}
+
+document.addEventListener("input",function(e){if(e.target.matches("input,select"))calc();});
+$("clear").onclick=function(){var d=read();d.trades.forEach(function(t){t[1]=0;t[2]=0;});build(d);};
+$("sample").onclick=function(){build(JSON.parse(JSON.stringify(SAMPLE)));};
+$("cta-planner").href=PLANNER_URL; $("cta-check").href=CHECKLIST_URL;
+
+var saved=null; try{saved=JSON.parse(localStorage.getItem(KEY));}catch(e){}
+build(saved&&saved.trades&&saved.trades.length===SAMPLE.trades.length?saved:JSON.parse(JSON.stringify(SAMPLE)));
+</script>
+</body>
+</html>
